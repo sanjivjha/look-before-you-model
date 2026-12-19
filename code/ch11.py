@@ -1,7 +1,7 @@
 """Chapter 11. Checking an AI assistant's EDA.
 Companion code for 'Look Before You Model'. Recomputes, from the raw files, the correct
 answer to every question in the Chapter 11 protocol (each was first printed in an earlier
-chapter) and redraws Figure 11.1, the map from gates to checks.
+chapter). The gates-as-questions table of section 11.4 has no figure.
 Data: the book's datasets in data/ (steel, household, penguins, breast cancer via
 scikit-learn, SECOM, diabetes, SMS)."""
 import os
@@ -10,10 +10,8 @@ import sys
 import csv
 import numpy as np
 import pandas as pd
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
 sys.path.insert(0, os.path.join(ROOT, 'code'))
-from bookstyle import apply, new_fig, finish, BLUE, GREY, ORANGE
 
 DATA = os.path.join(ROOT, 'data', '')
 IMG = os.path.join(ROOT, 'images', '')
@@ -90,38 +88,3 @@ u = sms.drop_duplicates('text')
 print(f'Q10 denominators: spam share {(sms.label == "spam").mean():.3f} of {len(sms)} messages, '
       f'{(u.label == "spam").mean():.3f} of {len(u)} distinct ({(u.label == "spam").sum()} spam)')
 print('Cross-checks (Chapters 8 and 9): patients', d.patient_nbr.nunique(), '| V and E codes in diag_1', int(s.str[0].isin(['V', 'E']).sum()))
-
-# ---------------------------------------------------------------- Figure 11.1: gates to checks
-apply()
-fig, ax = new_fig(h=4.4)
-ax.set_xlim(0, 100); ax.set_ylim(0, 56); ax.axis('off'); ax.grid(False)
-gates = [('0  Question', 'Did it restate the\ndecision and the\nquestion type?'),
-         ('1  Provenance', 'Did it name the source,\nthe grain and\nwho is missing?'),
-         ('2  Quality', 'Did it count rows,\nmissing values and\nduplicates first?'),
-         ('3  Shape', 'Are units and\ndenominators stated,\nand does it rerun?'),
-         ('4  Fitness', 'Split by time or group?\nBase rate stated?\nAny leakage?'),
-         ('5  Decide', 'Is causal wording\nbacked by a design?\nIs the decision written?')]
-w, hgt = 29, 21
-xs = [1, 35.5, 70]
-ys = [31, 3]
-pos = [(xs[i], ys[0]) for i in range(3)] + [(xs[2 - i], ys[1]) for i in range(3)]
-for k, ((title, check), (x, y)) in enumerate(zip(gates, pos)):
-    ax.add_patch(FancyBboxPatch((x, y), w, hgt, boxstyle='round,pad=0.4,rounding_size=1.5',
-                                fc=ORANGE if k == 5 else BLUE, ec='none'))
-    ax.text(x + w / 2, y + hgt - 4, title, ha='center', va='center', color='white', fontsize=10.5, fontweight='bold')
-    ax.text(x + w / 2, y + hgt / 2 - 3, check, ha='center', va='center', color='white', fontsize=8.8,
-            linespacing=1.25)
-
-
-def arrow(a, b):
-    ax.add_patch(FancyArrowPatch(a, b, arrowstyle='-|>', mutation_scale=13, color=GREY, lw=1.5))
-
-
-for i in range(2):
-    arrow((xs[i] + w + 0.8, ys[0] + hgt / 2), (xs[i + 1] - 0.8, ys[0] + hgt / 2))
-    arrow((xs[2 - i] - 0.8, ys[1] + hgt / 2), (xs[1 - i] + w + 0.8, ys[1] + hgt / 2))
-arrow((xs[2] + w / 2, ys[0] - 0.8), (xs[2] + w / 2, ys[1] + hgt + 0.8))
-finish(fig, ax, title="Every gate becomes a question for the assistant's work",
-       subtitle='The six stages of this book, each with the check to run on an EDA you did not do',
-       path=IMG + 'ch11_fig_01.png')
-print('figure written')

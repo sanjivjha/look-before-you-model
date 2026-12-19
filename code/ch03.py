@@ -12,7 +12,7 @@ import pandas as pd
 import statsmodels.formula.api as smf
 from scipy import stats
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-from sklearn.experimental import enable_iterative_imputer  # noqa: F401 (needed in scikit-learn 1.9)
+from sklearn.experimental import enable_iterative_imputer  # noqa: F401 (needed before scikit-learn 1.10; harmless after)
 from sklearn.impute import SimpleImputer, KNNImputer, IterativeImputer
 
 sys.path.insert(0, os.path.join(ROOT, 'code'))
