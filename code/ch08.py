@@ -1,5 +1,5 @@
 """Chapter 8. Beyond numbers: categories, text and places.
-Companion code for 'Look Before You Model'. Recomputes every number in Chapter 8
+Companion code for 'Exploratory Data Analysis: Look Before You Model'. Recomputes every number in Chapter 8
 and redraws Figures 8.1 to 8.4.
 Data: UCI dataset 296 (diabetic_data.csv), UCI dataset 228 (SMSSpamCollection),
 OpenFlights airports.dat and routes.dat (saved as of_airports.dat, of_routes.dat)."""

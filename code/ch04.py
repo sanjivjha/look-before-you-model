@@ -1,5 +1,5 @@
 """Chapter 4. One variable at a time.
-Companion code for 'Look Before You Model'. Recomputes every number in the chapter and redraws its figures.
+Companion code for 'Exploratory Data Analysis: Look Before You Model'. Recomputes every number in the chapter and redraws its figures.
 Run:  python ch04.py   (data files in ../data/, figures to ../images/; run python get_data.py first)
 """
 import os

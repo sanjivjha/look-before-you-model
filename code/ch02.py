@@ -1,5 +1,5 @@
 """Chapter 2. Provenance and the audit.
-Companion code for 'Look Before You Model'. Recomputes every number in Chapter 2
+Companion code for 'Exploratory Data Analysis: Look Before You Model'. Recomputes every number in Chapter 2
 and redraws Figures 2.1 to 2.3. Data: UCI dataset 235, household_power_consumption.txt;
 OpenFlights airports, routes and airlines (of_*.dat) for the join check in section 2.8."""
 import os

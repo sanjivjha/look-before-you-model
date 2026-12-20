@@ -1,5 +1,5 @@
 """Chapter 3. Missing data: diagnose, then decide.
-Companion code for 'Look Before You Model'. Recomputes every number in Chapter 3
+Companion code for 'Exploratory Data Analysis: Look Before You Model'. Recomputes every number in Chapter 3
 and redraws Figures 3.1 to 3.4.
 Data: Diabetes 130-US hospitals (UCI 296), household power (UCI 235, cached parse
 written by ch06.py), SECOM (UCI 179)."""

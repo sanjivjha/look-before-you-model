@@ -1,5 +1,5 @@
 """Chapter 5. Relationships, and the traps in them.
-Companion code for 'Look Before You Model'. Recomputes every number in the chapter and redraws its figures.
+Companion code for 'Exploratory Data Analysis: Look Before You Model'. Recomputes every number in the chapter and redraws its figures.
 Run:  python ch05.py   (data files in ../data/, figures to ../images/; run python get_data.py first)
 """
 import os
@@ -102,7 +102,7 @@ print('== 5.4 Watch out: steel weekday vs weekend')
 wd = s[s.WeekStatus == 'Weekday'].Usage_kWh; we = s[s.WeekStatus == 'Weekend'].Usage_kWh
 print('weekday mean', round(wd.mean(), 2), 'weekend mean', round(we.mean(), 2), 'd', round(cohen_d(wd, we)[0], 2))
 
-print('== 5.8 From a pattern to a causal question')
+print('== 5.7 A correlation is not a decision')
 run = y > 5; day = (hr >= 8) & (hr < 17); night = hr < 6
 def eta(v, grp):
     return v.groupby(grp).transform('mean').var(ddof=0) / v.var(ddof=0)

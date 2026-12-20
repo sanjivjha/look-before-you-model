@@ -1,5 +1,5 @@
 """Front matter. Draws the stage map in Start here (images/start_fig_01.png).
-Companion code for 'Look Before You Model'. No data is needed.
+Companion code for 'Exploratory Data Analysis: Look Before You Model'. No data is needed.
 Run:  python ch00_front.py   (figure to ../images/)
 """
 import os

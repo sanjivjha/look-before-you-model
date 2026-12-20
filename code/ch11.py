@@ -1,5 +1,5 @@
 """Chapter 11. Checking an AI assistant's EDA.
-Companion code for 'Look Before You Model'. Recomputes, from the raw files, the correct
+Companion code for 'Exploratory Data Analysis: Look Before You Model'. Recomputes, from the raw files, the correct
 answer to every question in the Chapter 11 protocol (each was first printed in an earlier
 chapter). The gates-as-questions table of section 11.4 has no figure.
 Data: the book's datasets in data/ (steel, household, penguins, breast cancer via

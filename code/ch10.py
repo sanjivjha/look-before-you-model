@@ -1,5 +1,5 @@
 """Chapter 10. From EDA to a decision, end to end (SECOM).
-Companion code for 'Look Before You Model'. Recomputes every number in the chapter and redraws its figures.
+Companion code for 'Exploratory Data Analysis: Look Before You Model'. Recomputes every number in the chapter and redraws its figures.
 (The stage map in Start here is drawn by ch00_front.py.)
 Run:  python ch10.py   (data files in ../data/, figures to ../images/; run python get_data.py first)
 Sensor names: column s59 is the 60th column of secom.data (pandas counts from 0).

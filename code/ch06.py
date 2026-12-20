@@ -1,4 +1,4 @@
-"""Chapter 6. Time and telemetry. Companion script for 'Look Before You Model'.
+"""Chapter 6. Time and telemetry. Companion script for 'Exploratory Data Analysis: Look Before You Model'.
 
 Recomputes every number in Chapter 6 and redraws Figures 6.1 to 6.4.
 Data: UCI dataset 235, Individual household electric power consumption (CC BY 4.0).

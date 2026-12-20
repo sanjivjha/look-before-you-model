@@ -1,4 +1,4 @@
-"""Download the public datasets used in 'Look Before You Model' into ../data/.
+"""Download the public datasets used in 'Exploratory Data Analysis: Look Before You Model' into ../data/.
 
 Run once:  python get_data.py
 Breast Cancer Wisconsin ships with scikit-learn (load_breast_cancer), so it is not downloaded.

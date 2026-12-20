@@ -1,5 +1,5 @@
 """Chapter 1. Start with the question.
-Companion code for 'Look Before You Model'. Recomputes every number in Chapter 1
+Companion code for 'Exploratory Data Analysis: Look Before You Model'. Recomputes every number in Chapter 1
 and redraws Figures 1.1 to 1.4. Data: UCI dataset 851, Steel_industry_data.csv."""
 import os
 ROOT = os.environ.get('EDA_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

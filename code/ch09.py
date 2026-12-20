@@ -1,5 +1,5 @@
 """Chapter 9. Fit for use.
-Companion code for 'Look Before You Model'. Recomputes every number in Chapter 9
+Companion code for 'Exploratory Data Analysis: Look Before You Model'. Recomputes every number in Chapter 9
 and redraws Figures 9.1 to 9.4.
 Data: Diabetes 130-US hospitals for years 1999 to 2008 (UCI 296), diabetic_data.csv
 and IDS_mapping.csv."""

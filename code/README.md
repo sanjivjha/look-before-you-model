@@ -1,11 +1,11 @@
-# Companion code for *Look Before You Model*
+# Companion code for *Exploratory Data Analysis: Look Before You Model*
 
 One script per chapter. Each recomputes every number printed in its chapter (text and tables) and redraws its figures into `../images/`.
 
 ## Setup
 
 ```bash
-pip install pandas numpy scipy matplotlib seaborn \
+pip install pandas numpy scipy matplotlib \
     scikit-learn statsmodels pandera duckdb skrub \
     pyampute umap-learn cleanlab ruptures \
     sentence-transformers mlcroissant

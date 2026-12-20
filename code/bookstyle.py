@@ -1,4 +1,4 @@
-"""House figure style for 'Look Before You Model' (matches Will It Generalize? figures).
+"""House figure style for 'Exploratory Data Analysis: Look Before You Model' (the Step by Step house style).
 
 Usage in a cell:
     import sys; sys.path.insert(0, '/home/claude/eda/tools')

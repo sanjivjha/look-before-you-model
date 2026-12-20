@@ -1,4 +1,4 @@
-"""Chapter 7. Many variables: a biological dataset. Companion script for 'Look Before You Model'.
+"""Chapter 7. Many variables: a biological dataset. Companion script for 'Exploratory Data Analysis: Look Before You Model'.
 
 Recomputes every number in Chapter 7 and redraws Figures 7.1 to 7.4.
 Needs umap-learn for section 7.8.
