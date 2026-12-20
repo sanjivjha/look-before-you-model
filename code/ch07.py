@@ -38,6 +38,62 @@ print('PCA on raw units: PC1 share %.3f; largest loadings worst area %.2f, mean 
     raw_pca.explained_variance_ratio_[0], raw_pca.components_[0][list(X.columns).index('worst area')],
     raw_pca.components_[0][list(X.columns).index('mean area')]))
 
+# ---------- 7.1 which scale: skew, scaler behaviour, downstream effect ----------
+from sklearn.preprocessing import (MinMaxScaler, RobustScaler, PowerTransformer,
+                                   QuantileTransformer, FunctionTransformer)
+from sklearn.pipeline import make_pipeline
+from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.cluster import KMeans
+from sklearn.decomposition import PCA
+from sklearn.metrics import adjusted_rand_score
+
+sk = X.skew()
+print("skew>1:", (sk > 1).sum(), "skew>2:", (sk > 2).sum(), "max:", sk.idxmax(), round(sk.max(), 2))
+v = X[['area error']]
+print(v['area error'].quantile([.5, .99]).round(2).tolist(), v['area error'].max())
+for nm, t in [("minmax", MinMaxScaler()), ("standard", StandardScaler()), ("robust", RobustScaler()),
+              ("log1p+std", make_pipeline(FunctionTransformer(np.log1p), StandardScaler())),
+              ("yeo-johnson", PowerTransformer())]:
+    z = pd.Series(t.fit_transform(v).ravel())
+    print(nm, round(z.median(), 3), round(z.quantile(.99), 3), round(z.max(), 3), round(z.skew(), 2))
+lo, hi = v['area error'].quantile([.01, .99]); c = v['area error'].clip(lo, hi)
+print("clip", round(lo, 2), round(hi, 2), int(((v['area error'] < lo) | (v['area error'] > hi)).sum()), round(c.skew(), 2))
+
+cv = StratifiedKFold(5, shuffle=True, random_state=0)
+prep = {"none": [], "minmax": [MinMaxScaler()], "standard": [StandardScaler()], "robust": [RobustScaler()],
+        "log1p+standard": [FunctionTransformer(np.log1p), StandardScaler()],
+        "yeo-johnson": [PowerTransformer()],
+        "quantile-normal": [QuantileTransformer(output_distribution="normal", n_quantiles=200, random_state=0)]}  # 200: default 1,000 exceeds the training rows
+for nm, steps in prep.items():
+    knn = cross_val_score(make_pipeline(*steps, KNeighborsClassifier(5)), X, y, cv=cv).mean()
+    lr = cross_val_score(make_pipeline(*steps, LogisticRegression(max_iter=5000)), X, y, cv=cv).mean()
+    Z = make_pipeline(*steps).fit_transform(X) if steps else X.values
+    ari = adjusted_rand_score(y, KMeans(2, n_init=10, random_state=0).fit_predict(Z))
+    print(nm, round(knn, 3), round(lr, 3), round(ari, 3), round(PCA().fit(Z).explained_variance_ratio_[0], 3))
+
+# repeat over 20 shuffles of the folds: is the gap between scalers more than fold noise?
+rk, rl = {}, {}
+for nm, steps in prep.items():
+    k, l = [], []
+    for s in range(20):
+        cv_s = StratifiedKFold(5, shuffle=True, random_state=s)
+        k.append(cross_val_score(make_pipeline(*steps, KNeighborsClassifier(5)), X, y, cv=cv_s).mean())
+        l.append(cross_val_score(make_pipeline(*steps, LogisticRegression(max_iter=5000)), X, y, cv=cv_s).mean())
+    rk[nm], rl[nm] = np.array(k), np.array(l)
+    Z = make_pipeline(*steps).fit_transform(X) if steps else X.values
+    lab = KMeans(2, n_init=10, random_state=0).fit_predict(Z)
+    print('%s 20 shuffles: knn mean %.3f sd %.4f | logreg mean %.3f sd %.4f | k-means misplaced %d' % (
+        nm, rk[nm].mean(), rk[nm].std(), rl[nm].mean(), rl[nm].std(), min((lab == y).sum(), (lab != y).sum())))
+dl = rl['standard'] - rl['minmax']; dk = rk['minmax'] - rk['standard']
+print('logreg standard minus minmax: mean %.4f, positive in %d of 20 | knn minmax minus standard: mean %.4f, positive in %d of 20' % (
+    dl.mean(), (dl > 0).sum(), dk.mean(), (dk > 0).sum()))
+
+Xtr, Xte = train_test_split(X, test_size=0.2, random_state=0, stratify=y)
+T = MinMaxScaler().fit(Xtr).transform(Xte); out = (T < 0) | (T > 1)
+print("held-out outside [0,1]:", out.any(axis=1).sum(), "of", len(T), "features:", out.any(axis=0).sum(), "max", round(T.max(), 2))
+
 # ---------- 7.2 base rate ----------
 print('\n7.2 malignant %d, benign %d, share malignant %.3f; always-benign accuracy %.3f' % (
     mal.sum(), (~mal).sum(), mal.mean(), (~mal).mean()))
